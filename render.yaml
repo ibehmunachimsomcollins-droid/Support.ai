@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mauscloud-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        value: https://fqdloyrsrivjetwwnocc.supabase.co
+      - key: SUPABASE_ANON_KEY
+        sync: false
